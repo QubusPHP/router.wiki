@@ -11,5 +11,5 @@
 8. [[Route Groups]]
 9. [[Middleware]]
 10. [[Dispatching a Router]]
-11. Dependency Injection Container
+11. [[Dependency Injection Container]]
 12. [[Misc.]]
