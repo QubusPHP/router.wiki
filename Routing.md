@@ -14,7 +14,7 @@ use Qubus\Router\RouteCollector;
  * Step 2: Instantiate the Router.
  */
 $router = new Router(new RouteCollector);
-$router->setBasePath('/'); // This assumes root directory.
+//$router->setBasePath('/'); If the router is installed in a directory, then you need to set the base path.
 
 /**
  * Step 3: Include the routes needed
@@ -43,7 +43,8 @@ use Qubus\Router\RouteCollector;
  * Step 2: Instantiate the Router.
  */
 $router = new Router(new RouteCollector);
-$router->setBasePath('/'); // This assumes root directory.
+//$router->setBasePath('/'); If the router is installed in a directory, then you need to set the base path.
+
 /**
  * Step 3: Include the routes needed
  */
