@@ -94,5 +94,5 @@ $router->crud('/user', '\MyControllers\UserController', ['c', 'u']); //  create 
 $router->crud('/user', '\MyControllers\UserController', ['create', 'update']); //  create & update
 
 // named crud
-$router->crud('/user', '\MyControllers\UserController', null, 'named.crud'); //  name can be used for redirection
+$router->crud('/user', '\MyControllers\UserController', null, 'user'); //  name can be used for reverse routing
 ```
