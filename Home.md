@@ -6,7 +6,7 @@
 3. [[Route Response]]
 4. [[HTTP Methods]]
 5. [[Route Parameters]]
-6. [[Named Routes and Generated URL's]]
+6. [[Named Routes]]
 7. [[Controllers]]
 8. [[Route Groups]]
 9. [[Middleware]]
