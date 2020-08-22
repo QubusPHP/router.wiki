@@ -58,7 +58,7 @@ $router->get('/hello-world/', function (Request $request, Response $response) {
 ## CRUD routing
 
 ```php
-namespace Qubus\Router;
+namespace MyControllers;
 
 class UserController
 {
@@ -85,14 +85,14 @@ class UserController
 // read   => GET with optional parameter user/read/
 // update => PUT with optional parameter user/update/
 // delete => DELETE with optional parameter user/delete/
-$router->crud('/user', '\Qubus\Router\UserController');
+$router->crud('/user', '\MyControllers\UserController');
 
 // disable some methods
-$router->crud('/user', '\Qubus\Router\UserController', ['c']); // only create
-$router->crud('/user', '\Qubus\Router\UserController', ['create']); // only create
-$router->crud('/user', '\Qubus\Router\UserController', ['c', 'u']); //  create & update
-$router->crud('/user', '\Qubus\Router\UserController', ['create', 'update']); //  create & update
+$router->crud('/user', '\MyControllers\UserController', ['c']); // only create
+$router->crud('/user', '\MyControllers\UserController', ['create']); // only create
+$router->crud('/user', '\MyControllers\UserController', ['c', 'u']); //  create & update
+$router->crud('/user', '\MyControllers\UserController', ['create', 'update']); //  create & update
 
 // named crud
-$router->crud('/user', '\Qubus\Router\UserController', null, 'named.crud'); //  name can be used for redirection
+$router->crud('/user', '\MyControllers\UserController', null, 'named.crud'); //  name can be used for redirection
 ```
