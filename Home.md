@@ -12,4 +12,6 @@
 9. [[Middleware]]
 10. [[Dispatching a Router]]
 11. [[Dependency Injection Container]]
-12. [[Misc.]]
+12. [[Events]]
+13. [[Bootmanager]]
+14. [[Misc.]]
