@@ -23,7 +23,6 @@ You can dispatch a router by using [Laminas SapiEmitter](https://github.com/lami
   * Or you can use the HttpPublisher:
   */
   use Laminas\Diactoros\ServerRequestFactory as Request;
-  use Laminas\HttpHandlerRunner\Emitter\SapiEmitter as EmitResponse;
   use Qubus\Router\HttpPublisher;
 
   return (new HttpPublisher)->publish(
