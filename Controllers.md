@@ -33,6 +33,11 @@ interface ResourceControllerInterface
     public function index();
 
     /**
+     * Show the form/view for creating a new resource.
+     */
+    public function create();
+
+    /**
      * Display the specified resource.
      *
      * @param  int  $id
@@ -43,11 +48,6 @@ interface ResourceControllerInterface
      * Store a newly created resource in storage.
      */
     public function store();
-
-    /**
-     * Show the form/view for creating a new resource.
-     */
-    public function create();
 
     /**
      * Show the form/view for editing the specified resource.
