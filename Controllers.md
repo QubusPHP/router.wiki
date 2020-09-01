@@ -1,3 +1,4 @@
+## Basic Controller
 If you'd rather use a class to group related route actions together you can pass a Controller String to `map()` instead of a closure. The string takes the format `{name of class}@{name of method}`. It is important that you use the complete namespace with the class name.
 
 Example:
@@ -113,3 +114,16 @@ $router->resources([
 | GET  | /posts/{posts}/edit  | edit | posts.edit|
 | PUT/PATCH  | /posts/{posts}  | update | posts.update|
 | DELETE  | /posts/{posts}  | destroy | posts.destroy|
+
+## RESTful Controller
+You can conveniently create controllers that will be consumed by an api by using the `apiResource` method:
+```php
+$router->apiResource('users', 'UserRestController');
+```
+You can register several api resources by passing in an array to the `apiResources` method:
+```php
+$router->apiResources([
+  'posts' => 'PostRestController',
+  'users' => 'UserRestController'
+]);
+```
