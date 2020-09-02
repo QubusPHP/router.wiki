@@ -7,7 +7,7 @@ At it's simplest, adding Middleware to a route can be done by passing an object 
 ```php
 $middleware = new AddHeaderMiddleware('X-Key1', 'abc');
 
-$router->get('hello-world', '\MyControllers\HelloWorldController@sayHello')->middleware($middleware);
+$router->get('hello-world', '\Mvc\App\MyControllers\HelloWorldController@sayHello')->middleware($middleware);
 ```
 
 Multiple middleware can be added by passing more parameters to the `middleware()` method:
@@ -16,7 +16,7 @@ Multiple middleware can be added by passing more parameters to the `middleware()
 $header = new AddHeaderMiddleware('X-Key1', 'abc');
 $auth = new AuthMiddleware();
 
-$router->get('auth', '\MyControllers\TestController@testMethod')->middleware($header, $auth);
+$router->get('auth', '\Mvc\App\MyControllers\TestController@testMethod')->middleware($header, $auth);
 ```
 
 Or alternatively, you can also pass an array of middleware:
@@ -25,7 +25,7 @@ Or alternatively, you can also pass an array of middleware:
 $header = new AddHeaderMiddleware('X-Key1', 'abc');
 $auth = new AuthMiddleware();
 
-$router->get('auth', '\MyControllers\TestController@testMethod')->middleware([$header, $auth]);
+$router->get('auth', '\Mvc\App\MyControllers\TestController@testMethod')->middleware([$header, $auth]);
 ```
 
 #### Adding Middleware to all routes
@@ -65,12 +65,12 @@ $router->group(['prefix' => 'my-prefix', 'middleware' => [$header, $auth]]), fun
 
 #### Defining Middleware on Controllers
 
-You can also apply Middleware on a Controller class too. In order to do this your Controller must extend the `Rareloop\Router\Controller` base class.
+You can also apply Middleware on a Controller class too. In order to do this your Controller must extend the `Qubus\Router\Controller` base class.
 
 Middleware is added by calling the `middleware()` function in your Controller's `__constructor()`.
 
 ```php
-use MyControllers;
+use Mvc\App\MyControllers;
 
 class MiddlewareController extends Controller
 {
@@ -92,7 +92,7 @@ class MiddlewareController extends Controller
 By default all Middlewares added via a Controller will affect all methods on that class. To limit what methods a Middleware should be applied to, you can use `only()` and `except()`:
 
 ```php
-use MyControllers;
+use Mvc\App\MyControllers;
 
 class MiddlewareController extends Controller
 {
