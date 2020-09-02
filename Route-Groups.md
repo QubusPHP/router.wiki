@@ -9,8 +9,8 @@ $router->group(['prefix' => 'page'], function ($group) {
 ## Namespaces
 Another common use-case for route groups is assigning the same PHP namespace to a group of controllers using the `namespace` parameter in the group array:
 ```php
-$router->group(['namespace' => '\MyControllers'], function ($group) {
-    // Controllers Within The "\MyControllers" Namespace
+$router->group(['namespace' => '\Mvc\App\MyControllers'], function ($group) {
+    // Controllers Within The "\Mvc\App\MyControllers" Namespace
 });
 ```
 ## Domain/Subdomain Routing
