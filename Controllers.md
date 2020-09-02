@@ -5,7 +5,7 @@ Example:
 
 ```php
 // HelloWorldController.php
-namespace \MyControllers;
+namespace Mvc\App\MyControllers;
 
 class HelloWorldController
 {
@@ -16,9 +16,9 @@ class HelloWorldController
 }
 
 // routes.php
-$router->map(['GET'], 'hello-world', '\MyControllers\HelloWorldController@sayHello');
+$router->map(['GET'], 'hello-world', 'Mvc\App\MyControllers\HelloWorldController@sayHello');
 // or set default namespace
-$router->setDefaultNamespace('\MyControllers');
+$router->setDefaultNamespace('Mvc\App\MyControllers');
 $router->map(['GET'], 'hello-world', 'HelloWorldController@sayHello');
 ```
 ## Resource Controller
