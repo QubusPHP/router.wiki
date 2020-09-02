@@ -3,26 +3,17 @@ Parameters can be defined on routes using the `{keyName}` syntax. When a route m
 ```php
 use Qubus\Router\RouteParams;
 
-$router->map(['GET'], 'posts/{id}', function(RouteParams $params) {
-    return $params->id;
+$router->map(['GET'], 'posts/{id}', function($id) {
+    return $id;
 });
 ```
 
 If you need to add constraints to a parameter, you can pass a regular expression pattern to the `where()` method of the defined `Route`:
 
 ```php
-$router->map(['GET'], 'post/{id}/comment/{commentKey}', function(RouteParams $params) {
-    return $params->id;
-})->where('id', '[0-9]+')->where('commentKey', '[a-zA-Z]+');
-
-// or
-
-$router->map(['GET'], 'post/{id}/comment/{commentKey}', function(RouteParams $params) {
-    return $params->id;
-})->where([
-    'id', '[0-9]+',
-    'commentKey', '[a-zA-Z]+',
-]);
+$router->map(['GET'], 'post/{id}/comment/{commentKey}', function ($id, $commentKey) {
+    return $id;
+})->where(['id', '[0-9]+'])->where(['commentKey', '[a-zA-Z]+']);
 ```
 
 ## Optional route Parameters
@@ -30,8 +21,8 @@ $router->map(['GET'], 'post/{id}/comment/{commentKey}', function(RouteParams $pa
 Sometimes you may want to use optional route parameters. To achieve this, you can add a `?` after the parameter name:
 
 ```php
-$router->map(['GET'], 'posts/{id?}', function(RouteParams $params) {
-    if (isset($params->id)) {
+$router->map(['GET'], 'posts/{id?}', function($id) {
+    if (isset($id)) {
         // Parameter is set.
     } else {
         // Parameter is not set.
