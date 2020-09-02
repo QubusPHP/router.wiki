@@ -32,7 +32,7 @@ use Qubus\Router\EventArgument;
 $eventHandler = new EventHandler();
 
 // Add event that fires when a route is rendered
-$eventHandler->register(EventHandler::EVENT_RENDER_ROUTE, function(EventArgument $argument) {
+$eventHandler->register(EventHandler::EVENT_ADD_ROUTE, function(EventArgument $argument) {
    
    // Get the route by using the special argument for this event.
    $route = $argument->route;
