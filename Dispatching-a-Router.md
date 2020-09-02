@@ -1,4 +1,4 @@
-You can dispatch a router by using [Laminas SapiEmitter](https://github.com/laminas/laminas-httphandlerrunner/blob/master/src/Emitter/SapiEmitter.php) and [Laminas Server Request Factory](https://github.com/laminas/laminas-diactoros/blob/master/src/ServerRequestFactory.php).
+You can dispatch a router by using [Laminas SapiEmitter](https://github.com/laminas/laminas-httphandlerrunner/blob/master/src/Emitter/SapiEmitter.php) and [Laminas Server Request Factory](https://github.com/laminas/laminas-diactoros/blob/master/src/ServerRequestFactory.php) or the included `HttpPublisher`.
 
 ```php
 /**
