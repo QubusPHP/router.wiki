@@ -54,3 +54,81 @@ $router->get('/hello-world/', function (Request $request, Response $response) {
     return $response;
 });
 ```
+## JSON Routing
+You may also choose to load routes from a json file by using the `loadRoutesFromJson` method:
+```php
+$route->loadRoutesFromJson('routes.json');
+```
+### Simple JSON Route
+```
+{
+    "routes": [
+        {
+            "path": "/users",
+            "method": ["GET"],
+            "callback": "\\Mvc\\App\\MyControllers\\UsersController@index"
+        }
+    ]
+}
+```
+### Group JSON Route
+```
+{
+   "routes":[
+      {
+         "group":{
+            "routes":[
+               {
+                  "path":"/post/{postId}/comment/{commentId}/",
+                  "method":["GET"],
+                  "callback":"PostCommentController@show",
+                  "name":"post.comment",
+                  "namespace": "\\Mvc\\App\\MyControllers"
+               },
+               {
+                  "path":"/post/{postId}/",
+                  "method":["GET"],
+                  "callback":"PostController@show",
+                  "name":"post",
+                  "namespace": "\\Mvc\\App\\MyControllers"
+               }
+            ]
+         }
+      }
+   ]
+}
+```
+### Combined Simple and Group Route
+```
+{
+   "routes":[
+      {
+         "group":{
+            "routes":[
+               {
+                  "path":"/post/{postId}/comment/{commentId}/",
+                  "method":["GET"],
+                  "callback":"PostCommentController@show",
+                  "name":"post.comment",
+                  "namespace": "\\Mvc\\App\\MyControllers"
+               },
+               {
+                  "path":"/post/{postId}/",
+                  "method":["GET"],
+                  "callback":"PostController@show",
+                  "name":"post.view",
+                  "namespace": "\\Mvc\\App\\MyControllers"
+               }
+            ]
+         }
+      },
+      {
+         "path":"/hello-world/",
+         "method":["GET"],
+         "callback":"TestController@returnHelloWorld",
+         "name":"hello.world",
+         "namespace": "\\Mvc\\App\\MyControllers"
+      }
+   ]
+}
+```
