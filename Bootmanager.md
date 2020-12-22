@@ -6,20 +6,20 @@ To interfere with the router, we create a class that implements the `Qubus\Route
 
 namespace Mvc\App\Rules;
 
-use Qubus\Router\Router;
-use Qubus\Router\Http\Request;
-use Qubus\Router\Interfaces\RouterBootManagerInterface;
+use Psr\Http\Message\RequestInterface;
+use Qubus\Routing\Interfaces\BootManager;
+use Qubus\Routing\Router;
 
-class CustomRouterRules implements RouterBootManagerInterface
+class CustomRouterRules implements BootManager
 {
 
     /**
      * Called when router is booting and before the routes are loaded.
      *
      * @param \Qubus\Router\Router $router
-     * @param \Qubus\Router\Http\Request $request
+     * @param \Psr\Http\Message\RequestInterface $request
      */
-    public function boot(Router $router, Request $request): void
+    public function boot(Router $router, RequestInterface $request): void
     {
         $rewriteRules = [
             '/router/article/view/1/' => '/router/hello-world/'
