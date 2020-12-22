@@ -7,13 +7,29 @@ Below is a basic example of setting up a route. The route's first parameter is t
  * Step 1: Require autoloader and import a few needed classes.
  */
 require('vendor/autoload.php');
+
+use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ResponseFactoryInterface;
+use Qubus\Http\Request;
+use Qubus\Http\Response;
+use Qubus\Injector\Config\Factory;
+use Qubus\Injector\Psr11\Container;
 use Qubus\Router\Router;
 use Qubus\Router\RouteCollector;
+
+$container = new Container(Factory::create([
+    Container::STANDARD_ALIASES => [
+        RequestInterface::class => Request::class,
+        ResponseInterface::class => Response::class,
+        ResponseFactoryInterface::class => Laminas\Diactoros\ResponseFactory::class
+    ]
+]));
 
 /**
  * Step 2: Instantiate the Router.
  */
-$router = new Router(new RouteCollector);
+$router = new Router(new RouteCollector(), $container);
 //$router->setBasePath('/'); If the router is installed in a directory, then you need to set the base path.
 
 /**
@@ -34,22 +50,37 @@ In passing a closure as a route handler, you need to pass in two arguments: `Psr
  * Step 1: Require autoloader and import a few needed classes.
  */
 require('vendor/autoload.php');
-use Laminas\Diactoros\Response;
-use Laminas\Diactoros\ServerRequestFactory as Request;
+
+use Laminas\Diactoros\ServerRequestFactory as ServerRequest;
+use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ResponseFactoryInterface;
+use Qubus\Http\Request;
+use Qubus\Http\Response;
+use Qubus\Injector\Config\Factory;
+use Qubus\Injector\Psr11\Container;
 use Qubus\Router\Router;
 use Qubus\Router\RouteCollector;
+
+$container = new Container(Factory::create([
+    Container::STANDARD_ALIASES => [
+        RequestInterface::class => Request::class,
+        ResponseInterface::class => Response::class,
+        ResponseFactoryInterface::class => Laminas\Diactoros\ResponseFactory::class
+    ]
+]));
 
 /**
  * Step 2: Instantiate the Router.
  */
-$router = new Router(new RouteCollector);
+$router = new Router(new RouteCollector(), $container);
 //$router->setBasePath('/'); If the router is installed in a directory, then you need to set the base path.
 
 /**
  * Step 3: Include the routes needed
  */
 // Get hello-world route.
-$router->get('/hello-world/', function (Request $request, Response $response) {
+$router->get('/hello-world/', function (ServerRequest $serverRequest, Response $response) {
     $response->getBody()->write('Hello World!');
     return $response;
 });
