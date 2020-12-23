@@ -15,8 +15,8 @@ use Qubus\Http\Request;
 use Qubus\Http\Response;
 use Qubus\Injector\Config\Factory;
 use Qubus\Injector\Psr11\Container;
-use Qubus\Router\Router;
-use Qubus\Router\RouteCollector;
+use Qubus\Routing\Route\RouteCollector;
+use Qubus\Routing\Router;
 
 $container = new Container(Factory::create([
     Container::STANDARD_ALIASES => [
