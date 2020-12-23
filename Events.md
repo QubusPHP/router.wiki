@@ -1,9 +1,9 @@
 This section will help you understand how to register your own callbacks to events in the router. It will also cover the basics of event-handlers; how to use the handlers provided with the router and how to create your own custom event-handlers.
 
 ## Available Events
-This section contains all available events that can be registered using the `EventHandler`.
+This section contains all available events that can be registered using the `RoutingEventHandler`.
 
-All event callbacks will retrieve a `EventArgument` object as parameter. This object contains easy access to event-name, router- and request instance and any special event-arguments related to the given event. You can see what special event arguments each event returns in the list below.
+All event callbacks will retrieve a `RoutingEventArgument` object as parameter. This object contains easy access to event-name, router- and request instance and any special event-arguments related to the given event. You can see what special event arguments each event returns in the list below.
 
 | Name                        | Special arguments | Description               | 
 | -------------               |-----------      | ----                      | 
@@ -20,19 +20,19 @@ All event callbacks will retrieve a `EventArgument` object as parameter. This ob
 | `EVENT_RENDER_MIDDLEWARES`  | `route`<br>`middlewares` | Fires before middlewares for a route is rendered. |
 
 ## Registering New Event
-To register a new event you need to create a new instance of the `Qubus\Router\Handlers\EventHandler` object. On this object you can add as many callbacks as you like by calling the `registerEvent` method.
+To register a new event you need to create a new instance of the `Qubus\Routing\Events\RoutingEventHandler` object. On this object you can add as many callbacks as you like by calling the `registerEvent` method.
 
 When you've registered events, make sure to add it to your routes file by calling the `addEventHandler` method from the router. We recommend that you add your event-handlers within your `routes.php`.
 ```php
-use Qubus\Router\Handlers\EventHandler;
-use Qubus\Router\EventArgument;
+use Qubus\Routing\Events\RoutingEventHandler;
+use Qubus\Routing\Events\RoutingEventArgument;
 
 // --- your routes goes here ---
 
-$eventHandler = new EventHandler();
+$eventHandler = new RoutingEventHandler();
 
 // Add event that fires when a route is rendered
-$eventHandler->register(EventHandler::EVENT_ADD_ROUTE, function(EventArgument $argument) {
+$eventHandler->register(RoutingEventHandler::EVENT_ADD_ROUTE, function(RoutingEventArgument $argument) {
    
    // Get the route by using the special argument for this event.
    $route = $argument->route;
@@ -44,9 +44,9 @@ $eventHandler->register(EventHandler::EVENT_ADD_ROUTE, function(EventArgument $a
 $router->addEventHandler($eventHandler);
 ```
 ## Custom EventHandlers
-`Qubus\Router\Events\EventHandler` is the class that manages events and must inherit from the `Qubus\Router\Interfaces\EventHandlerInterface`. The handler knows how to handle events for the given handler type.
+`Qubus\Routing\Events\RoutingEventHandler` is the class that manages events and must inherit from the `Qubus\Routing\Events\EventHandler` contract. The handler knows how to handle events for the given handler type.
 
-Most of the time the basic `Qubus\Router\Handlers\EventHandler` class will be more than enough for most people as you simply register an event which fires when triggered.
+Most of the time the basic `Qubus\Routing\Events\RoutingEventHandler` class will be more than enough for most people as you simply register an event which fires when triggered.
 
 Let's go over how to create your very own event handler class.
 
@@ -54,11 +54,11 @@ Below is a basic example of a custom event-handler called `DatabaseDebugHandler`
 ```php
 namespace Mvc\App\Events;
 
-use Qubus\Router\Router;
-use Qubus\Router\Events\EventArgument;
-use Qubus\Router\Interfaces\EventHandlerInterface;
+use Qubus\Routing\Router;
+use Qubus\Routing\Events\RoutingEventArgument;
+use Qubus\Routing\Events\EventHandler;
 
-class DatabaseDebugHandler implements EventHandlerInterface
+class DatabaseDebugHandler implements EventHandler
 {
 
     /**
@@ -69,7 +69,7 @@ class DatabaseDebugHandler implements EventHandlerInterface
 
     public function __construct()
     {
-        $this->callback = function (EventArgument $argument) {
+        $this->callback = function (RoutingEventArgument $argument) {
             // todo: store log in database
         };
     }
@@ -99,7 +99,7 @@ class DatabaseDebugHandler implements EventHandlerInterface
     public function fireEvents(Router $router, string $name, ...$eventArgs): void
     {
         $callback = $this->callback;
-        $callback(new EventArgument($router, $eventArgs));
+        $callback(new RoutingEventArgument($router, $eventArgs));
     }
 
     /**
