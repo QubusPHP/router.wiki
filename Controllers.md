@@ -22,11 +22,11 @@ $router->setDefaultNamespace('Mvc\App\MyControllers');
 $router->map(['GET'], 'hello-world', 'HelloWorldController@sayHello');
 ```
 ## Resource Controller
-You can create controllers that automatically handle all of the route/CRUD requests. When creating a resource controller, it should implement the resource controller interface: `Qubus\Router\Interfaces\ResourceControllerInterface`.
+You can create controllers that automatically handle all of the route/CRUD requests. When creating a resource controller, you can implement the resource controller interface: `Qubus\Router\Interfaces\ResourceControllerInterface`, but you don't have to. You can extend the interface to override some of the methods and their parameters or create your own interface based on the specifications of your project/application.
 ```php
 namespace Qubus\Router\Interfaces;
 
-interface ResourceControllerInterface
+interface ResourceController
 {
     /**
      * Display a listing of the resource.
@@ -72,13 +72,13 @@ interface ResourceControllerInterface
     public function destroy($id);
 }
 ```
-If you want to use middleware in your resource controller, then your controller should extend the abstract controller class: `Qubus\Router\Controller`.
+If you want to use middleware in your resource controller, then your controller should extend the abstract controller class: `Qubus\Router\Controller\BaseController`.
 ```php
-use Qubus\Router\Controller;
-use Qubus\Router\Interfaces\ResourceControllerInterface;
+use Qubus\Routing\Controller\BaseController;
+use Qubus\Routing\Interfaces\ResourceController;
 use Middleware\AddHeaderMiddleware;
 
-class PostController extends Controller implements ResourceControllerInterface
+class PostController extends BaseController implements ResourceController
 {
     public function __construct()
     {
