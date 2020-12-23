@@ -1,7 +1,7 @@
 Parameters can be defined on routes using the `{keyName}` syntax. When a route matches a contained parameter, an instance of the `RouteParams` object is passed to the action.
 
 ```php
-use Qubus\Router\RouteParams;
+use Qubus\Routing\Route\RouteParams;
 
 $router->map(['GET'], 'posts/{id}', function($id) {
     return $id;
