@@ -51,16 +51,16 @@ In passing a closure as a route handler, you need to pass in two arguments: `Psr
  */
 require('vendor/autoload.php');
 
-use Laminas\Diactoros\ServerRequestFactory as ServerRequest;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Qubus\Http\Request;
 use Qubus\Http\Response;
+use Qubus\Http\ServerRequest;
 use Qubus\Injector\Config\Factory;
 use Qubus\Injector\Psr11\Container;
-use Qubus\Router\Router;
-use Qubus\Router\RouteCollector;
+use Qubus\Routing\Route\RouteCollector;
+use Qubus\Routing\Router;
 
 $container = new Container(Factory::create([
     Container::STANDARD_ALIASES => [
