@@ -5,7 +5,10 @@ If you return an instance of `Response` from your closure it will be sent back u
 If you return an object from your closure that implements the `Responsable` interface, it's `toResponse()` object will be automatically called for you.
 
 ```php
-use  Laminas\Diactoros\Response\TextResponse;
+use Laminas\Diactoros\Response\TextResponse;
+use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
+use Qubus\Routing\Interfaces\Responsable;
 
 class HelloWorldObject implements Responsable
 {
