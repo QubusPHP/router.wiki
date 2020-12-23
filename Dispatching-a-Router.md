@@ -1,15 +1,15 @@
-You can dispatch a router by using [Laminas SapiEmitter](https://github.com/laminas/laminas-httphandlerrunner/blob/master/src/Emitter/SapiEmitter.php) and [Laminas Server Request Factory](https://github.com/laminas/laminas-diactoros/blob/master/src/ServerRequestFactory.php) or the included `HttpPublisher`.
+You can dispatch a router by using [Laminas SapiEmitter](https://github.com/laminas/laminas-httphandlerrunner/blob/master/src/Emitter/SapiEmitter.php) in combination with `ServerRequest` or use `ServerRequest` in combination with `HttpPublisher`.
 
 ```php
 /**
  * Step 4: Dispath the router.
  */
- use Laminas\Diactoros\ServerRequestFactory as Request;
+ use Qubus\Http\ServerRequest;
  use Laminas\HttpHandlerRunner\Emitter\SapiEmitter as EmitResponse;
 
  return (new EmitResponse)->emit(
      $router->match(
-         Request::fromGlobals(
+         ServerRequest::fromGlobals(
              $_SERVER,
              $_GET,
              $_POST,
@@ -22,12 +22,12 @@ You can dispatch a router by using [Laminas SapiEmitter](https://github.com/lami
  /**
   * Or you can use the HttpPublisher:
   */
-  use Laminas\Diactoros\ServerRequestFactory as Request;
-  use Qubus\Router\HttpPublisher;
+  use Qubus\Http\ServerRequest;
+  use Qubus\Http\HttpPublisher;
 
   return (new HttpPublisher)->publish(
       $router->match(
-          Request::fromGlobals(
+          ServerRequest::fromGlobals(
               $_SERVER,
               $_GET,
               $_POST,
