@@ -22,7 +22,7 @@ $router->setDefaultNamespace('Mvc\App\MyControllers');
 $router->map(['GET'], 'hello-world', 'HelloWorldController@sayHello');
 ```
 ## Resource Controller
-You can create controllers that automatically handle all of the route/CRUD requests. When creating a resource controller, you can implement the resource controller interface: `Qubus\Router\Interfaces\ResourceControllerInterface`, but you don't have to. You can extend the interface to override some of the methods and their parameters or create your own interface based on the specifications of your project/application.
+You can create controllers that automatically handle all of the route/CRUD requests. When creating a resource controller, you can implement the resource controller interface: `Qubus\Router\Interfaces\ResourceController`, but you don't have to. You can extend the interface to override some of the methods and their parameters or create your own interface based on the specifications of your project/application.
 ```php
 namespace Qubus\Router\Interfaces;
 
