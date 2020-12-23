@@ -65,14 +65,14 @@ $router->group(['prefix' => 'my-prefix', 'middleware' => [$header, $auth]]), fun
 
 #### Defining Middleware on Controllers
 
-You can also apply Middleware on a Controller class too. In order to do this your Controller must extend the `Qubus\Router\Controller` base class.
+You can also apply Middleware on a Controller class too. In order to do this your Controller must extend the `Qubus\Routing\Controller\BaseController` abstract class.
 
 Middleware is added by calling the `middleware()` function in your Controller's `__constructor()`.
 
 ```php
 use Mvc\App\MyControllers;
 
-class MiddlewareController extends Controller
+class MiddlewareController extends BaseController
 {
     public function __construct()
     {
@@ -94,7 +94,7 @@ By default all Middlewares added via a Controller will affect all methods on tha
 ```php
 use Mvc\App\MyControllers;
 
-class MiddlewareController extends Controller
+class MiddlewareController extends BaseController
 {
     public function __construct()
     {
