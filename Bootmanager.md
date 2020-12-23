@@ -1,6 +1,6 @@
 Sometimes you might find it necessary to store urls in a database, file or similar. In this example, we want the url `/router/article/view/1/` to load the route `/router/hello-world/` which the router knows, because it's defined in the routing file (i.e. routes.php). Please note the that `/router` part of the url is an example of when the route is installed in a subdirectory. For this example, the route is installed in a subdirectory named `router`.
 
-To interfere with the router, we create a class that implements the `Qubus\Router\Interfaces\RouterBootManagerInterface` interface. This class will be loaded before any other rules in routes.php and allow us to "change" the current route, if any of our criteria are fulfilled (like coming from the url `/router/article/view/1/`).
+To interfere with the router, we create a class that implements the `Qubus\Routing\Interfaces\BootManager` interface. This class will be loaded before any other rules in routes.php and allow us to "change" the current route, if any of our criteria are fulfilled (like coming from the url `/router/article/view/1/`).
 ```php
 <?php
 
@@ -16,7 +16,7 @@ class CustomRouterRules implements BootManager
     /**
      * Called when router is booting and before the routes are loaded.
      *
-     * @param \Qubus\Router\Router $router
+     * @param \Qubus\Routing\Router $router
      * @param \Psr\Http\Message\RequestInterface $request
      */
     public function boot(Router $router, RequestInterface $request): void
