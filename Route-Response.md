@@ -1,14 +1,14 @@
 Qubus Router supports the following responses.
 
 ```php
-use Laminas\Diactoros\Response\EmptyResponse;
-use Laminas\Diactoros\Response\HtmlResponse;
-use Laminas\Diactoros\Response\JsonResponse;
-use Laminas\Diactoros\Response\TextResponse;
-use Laminas\Diactoros\Response\XmlResponse;
+use Qubus\Http\Factories\EmptyResponseFactory;
+use Qubus\Http\Factories\HtmlResponseFactory;
+use Qubus\Http\Factories\JsonResponseFactory;
+use Qubus\Http\Factories\TextResponseFactory;
+use Qubus\Http\Factories\XmlResponseFactory;
 
 $router->get('/empty', function () {
-    return new EmptyResponse();
+    return EmptyResponseFactory::create();
 });
 
 $router->get('/html/1', function () {
@@ -16,7 +16,7 @@ $router->get('/html/1', function () {
 });
 
 $router->get('/html/2', function () {
-    return new HtmlResponse(
+    return HtmlResponseFactory::create(
         '<html>This is another HTML response.</html>',
         200,
         ['Content-Type' => ['application/xhtml+xml']]
@@ -24,7 +24,7 @@ $router->get('/html/2', function () {
 });
 
 $router->get('/json', function () {
-    return new JsonResponse(
+    return JsonResponseFactory::create(
         'This is a JSON response.',
         200,
         ['Content-Type' => ['application/hal+json']]
@@ -32,7 +32,7 @@ $router->get('/json', function () {
 });
 
 $router->get('/text', function () {
-    return new TextResponse(
+    return TextResponseFactory::create(
         'This is a text response.',
         200,
         ['Content-Type' => ['text/csv']]
@@ -40,7 +40,7 @@ $router->get('/text', function () {
 });
 
 $router->get('/xml', function () {
-    return new XmlResponse(
+    return XmlResponseFactory::create(
         'This is an xml response.',
         200,
         ['Content-Type' => ['application/hal+xml']]
