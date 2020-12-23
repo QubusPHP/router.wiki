@@ -4,8 +4,8 @@ To make use of a container, simply pass it as a parameter to the Router's constr
 
 ```php
 use DI\Container;
-use Qubus\Router\Router;
-use Qubus\Router\Route\RouteCollector;
+use Qubus\Routing\Route\RouteCollector;
+use Qubus\Routing\Router;
 
 $container = new Container();
 $router = new Router(new RouteCollector, $container);
